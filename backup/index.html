@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="هدیه‌ای برای سال آخر تحصیلی — کلاس ۱۲۷۱، مدرسه جعفر عطار">
+  <title>CLASS 1271 — Gallery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f4f1ea'%3E%C2%B7%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Lalezar&family=Markazi+Text:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Gulzar&display=swap"
+    rel="stylesheet">
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
+
+  <style>
+    /* ==================================================================
+     پایه
+     ================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0e;
+      --surface: #141419;
+      --ink: #f4f1ea;
+      --mid: #9c9890;
+      --line: rgba(244, 241, 234, .12);
+      --accent: #c9a566;
+      --radius: 14px;
+
+      /* فونت‌ها */
+      --font-display: 'Unbounded', 'Space Grotesk', sans-serif;
+      --font-sans: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+      --font-fa-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      --font-fa-display: 'Lalezar', 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+      --font-fa-serif: 'Markazi Text', serif;
+      --font-fa-accent: 'Gulzar', serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-fa-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(201, 165, 102, .35);
+      color: #fff;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ==================================================================
+     گالری — بخش دوم
+     ================================================================== */
+    #gallery-page {
+      position: relative;
+      z-index: 2;
+      direction: ltr;
+      text-align: left;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    #gallery-page *,
+    #gallery-page *::before,
+    #gallery-page *::after {
+      box-sizing: border-box;
+    }
+
+    #gallery-page .gallery {
+      padding: 72px 0 48px;
+      min-height: 100vh;
+    }
+
+    /* ---------- هدر گالری ---------- */
+    #gallery-page .gallery-header {
+      padding: 0 0 28px;
+      margin: 0 7% 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #gallery-page .gallery-header .gh-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    #gallery-page .gh-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .16em;
+      color: #8a8a92;
+      text-transform: uppercase;
+    }
+
+    #gallery-page .gh-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 255, 255, .35);
+    }
+
+    #gallery-page .gallery-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4.8vw, 62px);
+      letter-spacing: -.045em;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    #gallery-page .gallery-header h1 em {
+      font-style: normal;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f5e3b8 0%, var(--accent) 60%, #9b7a44 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #gallery-page .gh-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .12em;
+      color: #6a6a72;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    #gallery-page .gh-counter {
+      color: #f4f1ea;
+      font-weight: 500;
+    }
+
+    #gallery-page .gh-counter b {
+      color: #8a8a92;
+      font-weight: 400;
+    }
+
+    /* ---------- پنجره‌ی نواری ---------- */
+    #gallery-page .gallery-window {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      padding: 70px 0;
+    }
+
+    #gallery-page .gallery-window::before,
+    #gallery-page .gallery-window::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 12%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    #gallery-page .gallery-window::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg) 20%, transparent);
+    }
+
+    #gallery-page .gallery-window::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg) 20%, transparent);
+    }
+
+    /* ==================================================================
+     نوار تصاویر — حرکت با JS کنترل می‌شود (بدون CSS animation)
+     ================================================================== */
+    #gallery-page .gallery-track {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      padding: 12px 0;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ==================================================================
+     کارت تصویر — هاله‌ی مینیمال + تعاملات حرفه‌ای
+     ================================================================== */
+    #gallery-page .gallery-card {
+      position: relative;
+      width: 300px;
+      height: 390px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+      background: var(--surface);
+      isolation: isolate;
+
+      /* رنگ هاله — از JS روی هر کارت ست می‌شود */
+      --glow: 255, 255, 255;
+      /* موقعیت نشانگر موس برای درخشش دنبال‌کننده */
+      --mx: 50%;
+      --my: 50%;
+
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, .04) inset,
+        0 2px 24px rgba(0, 0, 0, .45);
+
+      transition:
+        box-shadow .55s cubic-bezier(.22, 1, .36, 1),
+        transform .55s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    #gallery-page .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, .06) inset,
+        0 24px 60px -22px rgba(var(--glow), .45),
+        0 8px 28px rgba(0, 0, 0, .55);
+    }
+
+    /* ---------- تصویر ---------- */
+    #gallery-page .gallery-card img {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition:
+        transform 1s cubic-bezier(.2, .7, .2, 1),
+        filter .6s ease;
+      filter: brightness(.68) saturate(.92);
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    #gallery-page .gallery-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(.92) saturate(1.02);
+    }
+
+    /* ---------- هاله‌ی گوشه (پایین-راست) ---------- */
+    #gallery-page .card-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        radial-gradient(120% 100% at 100% 100%,
+          rgba(var(--glow), .55) 0%,
+          rgba(var(--glow), .2) 16%,
+          rgba(var(--glow), .05) 32%,
+          rgba(var(--glow), 0) 48%);
+      opacity: 0;
+      transition: opacity .65s cubic-bezier(.22, 1, .36, 1);
+      mix-blend-mode: screen;
+    }
+
+    #gallery-page .gallery-card:hover .card-glow {
+      opacity: 1;
+    }
+
+    /* ---------- درخشش دنبال‌کننده‌ی موس ---------- */
+    #gallery-page .card-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        radial-gradient(220px circle at var(--mx) var(--my),
+          rgba(255, 255, 255, .14),
+          rgba(255, 255, 255, .04) 35%,
+          transparent 60%);
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    #gallery-page .gallery-card:hover .card-glare {
+      opacity: 1;
+    }
+
+    /* ---------- برق کشویی ---------- */
+    #gallery-page .card-shine {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    #gallery-page .card-shine::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -50%;
+      width: 40%;
+      height: 220%;
+      background: linear-gradient(115deg,
+          transparent 0%,
+          rgba(255, 255, 255, .02) 30%,
+          rgba(255, 255, 255, .22) 50%,
+          rgba(255, 255, 255, .02) 70%,
+          transparent 100%);
+      transform: skewX(-20deg) translateX(0);
+      transition: transform 1s cubic-bezier(.22, 1, .36, 1);
+      will-change: transform;
+    }
+
+    #gallery-page .gallery-card:hover .card-shine::before {
+      transform: skewX(-20deg) translateX(500%);
+    }
+
+    /* ---------- حاشیه‌ی داخلی نازک ---------- */
+    #gallery-page .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .05),
+        inset 0 -1px 0 rgba(255, 255, 255, .02);
+      transition: box-shadow .55s ease;
+    }
+
+    #gallery-page .gallery-card:hover::after {
+      box-shadow:
+        inset 0 0 0 1px rgba(var(--glow), .35),
+        inset 0 -1px 0 rgba(var(--glow), .1);
+    }
+
+    /* ---------- کپشن ---------- */
+    #gallery-page .card-info {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 6;
+      padding: 26px 22px 22px;
+      background: linear-gradient(to top, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .35) 45%, transparent 100%);
+      transform: translateY(6px);
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+
+    #gallery-page .gallery-card:hover .card-info {
+      transform: translateY(0);
+    }
+
+    #gallery-page .card-info .ci-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: .16em;
+      color: rgba(var(--glow), .85);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    #gallery-page .card-info .ci-tag::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+      opacity: .7;
+    }
+
+    #gallery-page .card-info h3 {
+      margin: 0;
+      font-family: var(--font-fa-display);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.5;
+      color: #f4f1ea;
+    }
+
+    /* ---------- کنترل‌ها ---------- */
+    #gallery-page .gallery-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 0 7%;
+    }
+
+    #gallery-page .gallery-controls button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--mid);
+      padding: 11px 20px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      border-radius: 99px;
+      transition: color .3s, border-color .3s, background .3s;
+    }
+
+    #gallery-page .gallery-controls button::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      transition: background .3s;
+    }
+
+    #gallery-page #gpauseBtn::before {
+      background: currentColor;
+    }
+
+    #gallery-page .gallery-controls button:hover {
+      color: var(--ink);
+      border-color: rgba(201, 165, 102, .65);
+      background: rgba(201, 165, 102, .06);
+    }
+
+    /* ==================================================================
+     بزرگ‌نمایی درجا — کارت کلیک‌شده همان‌جا افقی باز می‌شود
+     ================================================================== */
+
+    /* کارت اصلی در حین باز بودن پنهان می‌شود تا تصویر تکراری دیده نشود */
+    #gallery-page .gallery-card.is-zoomed {
+      visibility: hidden;
+    }
+
+    /* پرده‌ی تاریک و بلور پشت تصویر باز‌شده */
+    #gallery-page .zoom-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(4, 4, 6, .74);
+      -webkit-backdrop-filter: blur(10px) saturate(1.1);
+      backdrop-filter: blur(10px) saturate(1.1);
+      opacity: 0;
+      transition: opacity .45s ease;
+      cursor: zoom-out;
+    }
+
+    #gallery-page .zoom-veil.is-on {
+      opacity: 1;
+    }
+
+    /* کلون شناور کارت — از موقعیت کارت تا مرکز صفحه */
+    #gallery-page .zoom-card {
+      position: fixed;
+      z-index: 9999;
+      margin: 0;
+      cursor: default;
+      background: #0b0c10;
+      overflow: hidden;
+      box-shadow:
+        0 40px 120px -30px rgba(0, 0, 0, .92),
+        0 0 0 1px rgba(255, 255, 255, .09);
+      transition:
+        left .58s cubic-bezier(.22, 1, .36, 1),
+        top .58s cubic-bezier(.22, 1, .36, 1),
+        width .58s cubic-bezier(.22, 1, .36, 1),
+        height .58s cubic-bezier(.22, 1, .36, 1),
+        border-radius .58s ease;
+      will-change: left, top, width, height;
+    }
+
+    #gallery-page .zoom-card:hover {
+      transform: none;
+    }
+
+    #gallery-page .zoom-card img {
+      filter: brightness(.9) saturate(1.02);
+    }
+
+    #gallery-page .zoom-card:hover img {
+      transform: none;
+      filter: brightness(.92) saturate(1.04);
+    }
+
+    #gallery-page .zoom-card .card-info {
+      transform: none;
+    }
+
+    #gallery-page .zoom-card .card-glow,
+    #gallery-page .zoom-card .card-glare,
+    #gallery-page .zoom-card .card-shine {
+      opacity: 0;
+    }
+
+    /* دکمه‌ی بستن */
+    #gallery-page .zoom-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 12;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .25);
+      background: rgba(10, 10, 12, .62);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+
+    #gallery-page .zoom-close:hover {
+      background: rgba(255, 255, 255, .16);
+      border-color: rgba(255, 255, 255, .6);
+      transform: rotate(90deg);
+    }
+
+    /* ---------- ریسپانسیو ---------- */
+    @media(max-width:600px) {
+      #gallery-page .gallery {
+        padding: 34px 0 28px;
+      }
+
+      #gallery-page .gallery-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+      }
+
+      #gallery-page .gh-meta {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      #gallery-page .gallery-window {
+        padding: 55px 0;
+      }
+
+      #gallery-page .gallery-card {
+        width: 230px;
+        height: 310px;
+      }
+
+      #gallery-page .card-info {
+        padding: 20px 16px 18px;
+      }
+
+      #gallery-page .card-info h3 {
+        font-size: 18px;
+      }
+
+      #gallery-page .zoom-close {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+      }
+    }
+
+    @media (hover: none) {
+      #gallery-page .card-glare {
+        display: none;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      #gallery-page .gallery-card,
+      #gallery-page .gallery-card img,
+      #gallery-page .card-glow,
+      #gallery-page .card-glare,
+      #gallery-page .card-shine::before,
+      #gallery-page .card-info {
+        transition: none;
+      }
+
+      #gallery-page .gallery-card:hover {
+        transform: none;
+      }
+
+      #gallery-page .zoom-card,
+      #gallery-page .zoom-veil {
+        transition: none;
+      }
+    }
+
+    /* ==================================================================
+     بخش VANTE — صحنه‌ی سه‌بعدی
+     ================================================================== */
+    #vante {
+      --bg: #0b0b0e;
+      --ink: #f4f1ea;
+      --mid: #9c9890;
+      --line: rgba(244, 241, 234, .12);
+
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+      direction: ltr;
+      text-align: left;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #vante #track {
+      height: 900vh;
+    }
+
+    #vante .vstage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    #vante .hl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(44px, 8.6vw, 164px);
+      line-height: 1;
+      letter-spacing: -.045em;
+      white-space: nowrap;
+      text-align: center;
+      will-change: transform;
+    }
+
+    #vante #l1 {
+      top: calc(50% - .98em);
+    }
+
+    #vante #l2 {
+      top: calc(50% + .03em);
+    }
+
+    #vante #l1 span,
+    #vante #l2 span {
+      display: inline-block;
+    }
+
+    #vante #l1 span {
+      margin-right: 9vw;
+    }
+
+    #vante #l2 span {
+      margin-left: 9vw;
+    }
+
+    #vante #cap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 16em;
+      text-align: center;
+      font-family: var(--font-fa-body);
+      font-size: clamp(10px, .8vw, 14px);
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    #vante #gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #vante .top {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+
+    #vante .acts {
+      margin-left: auto;
+    }
+
+    #vante #pager {
+      display: flex;
+      margin: -26px 0 0 28px;
+      pointer-events: auto;
+    }
+
+    #vante #pager span {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 50px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      margin-left: -1px;
+      font: 400 11px var(--font-mono);
+      color: var(--mid);
+    }
+
+    #vante #glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 42%;
+      background: linear-gradient(rgba(244, 241, 234, .1), rgba(244, 241, 234, 0));
+    }
+
+    #vante #cross {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      top: 37.5%;
+      height: 1px;
+      background: var(--line);
+    }
+
+    #vante #cross i {
+      position: absolute;
+      left: 50%;
+      top: -.62em;
+      margin-left: -.5em;
+      font: 400 13px var(--font-mono);
+      color: var(--mid);
+      background: var(--bg);
+      padding: 0 .3em;
+      line-height: 1.2;
+    }
+
+    #vante #cross i.bi {
+      font-family: "bootstrap-icons" !important;
+      font-size: 15px;
+      padding: 0 .35em;
+    }
+
+    #vante .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .02em;
+    }
+
+    #vante .logo svg {
+      width: 22px;
+      height: 18px;
+      fill: var(--ink);
+    }
+
+    #vante .acts {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: auto;
+    }
+
+    #vante .acts a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      height: 32px;
+      padding: 0 15px;
+      border: 1px solid rgba(201, 165, 102, .55);
+      border-radius: 99px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    #vante .acts a:hover {
+      background: var(--accent, #c9a566);
+      border-color: var(--accent, #c9a566);
+      color: var(--bg);
+    }
+
+    #vante .acts a i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    #vante .acts a b {
+      display: block;
+      width: 13px;
+      height: 7px;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+
+    #vante #vhint {
+      position: absolute;
+      left: 50%;
+      top: 33px;
+      transform: translateX(-50%);
+      font: 400 11.5px var(--font-mono);
+      letter-spacing: .04em;
+      color: var(--ink);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #vante .bot {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 26px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      font-size: 12.5px;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+
+    #vante .bot p {
+      color: var(--ink);
+      max-width: 21em;
+    }
+
+    #vante .bot .mid {
+      font: 400 11.5px var(--font-mono);
+      letter-spacing: .04em;
+    }
+
+    #vante .bot .mid s {
+      text-decoration: none;
+      color: var(--mid);
+      margin: 0 .9em;
+    }
+
+    #vante .bot .r {
+      justify-self: end;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font: 400 11.5px var(--font-mono);
+      letter-spacing: .04em;
+    }
+
+    #vante .bot .r:after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--ink);
+    }
+
+    #vante #rule {
+      position: absolute;
+      left: 3.5vw;
+      right: 3.5vw;
+      top: 50%;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    #vante #name {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 6px 12px;
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: 99px;
+      font-family: var(--font-fa-body);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .16s;
+      white-space: nowrap;
+    }
+
+    @media (max-width:760px) {
+      #vante .top {
+        left: 18px;
+        right: 18px;
+        top: 18px;
+      }
+
+      #vante .bot {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        grid-template-columns: 1fr auto;
+      }
+
+      #vante .bot .mid {
+        display: none;
+      }
+
+      #vante #vhint,
+      #vante #pager {
+        display: none;
+      }
+
+      #vante .bot p {
+        max-width: 17em;
+        font-size: 11px;
+      }
+    }
+
+    /* ==================================================================
+     تیتراژ پایانی — با پس‌زمینه‌ی بلور و محوِ متحرک
+     ================================================================== */
+    #credits-page {
+      --cr-bg: #0b0b0e;
+      --cr-ink: #f4f1ea;
+      --cr-mid: #9c9890;
+      --cr-dim: #5a5760;
+      --cr-gold: #c9a566;
+      --cr-gold-deep: #9b7a44;
+      --cr-line: rgba(244, 241, 234, .1);
+      --cr-line-strong: rgba(244, 241, 234, .45);
+      --cr-duration: 70s;
+      --cr-mono: var(--font-mono);
+      --cr-sans: var(--font-sans);
+      --cr-fa: var(--font-fa-body);
+      --cr-fa-display: var(--font-fa-display);
+      --cr-fa-serif: var(--font-fa-serif);
+      --cr-fa-accent: var(--font-fa-accent);
+      --cr-ease: cubic-bezier(.22, 1, .36, 1);
+
+      position: relative;
+      z-index: 1;
+      background: var(--cr-bg);
+      color: var(--cr-ink);
+      font-family: var(--cr-fa);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ---------- لایه‌ی بلور و محو با هاله‌های متحرک ---------- */
+    #credits-page .cr-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      filter: blur(85px);
+      opacity: .38;
+      -webkit-mask-image: radial-gradient(95% 80% at 50% 30%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(95% 80% at 50% 30%, #000 30%, transparent 100%);
+    }
+
+    #credits-page .cr-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    #credits-page .cr-orb--gold {
+      width: 64vmax;
+      height: 64vmax;
+      top: -22vmax;
+      right: -16vmax;
+      background: radial-gradient(circle, rgba(201, 165, 102, .75), transparent 62%);
+      animation: cr-float-1 26s ease-in-out infinite;
+    }
+
+    #credits-page .cr-orb--blue {
+      width: 54vmax;
+      height: 54vmax;
+      bottom: -20vmax;
+      left: -14vmax;
+      background: radial-gradient(circle, rgba(150, 128, 96, .5), transparent 62%);
+      animation: cr-float-2 32s ease-in-out infinite;
+    }
+
+    #credits-page .cr-orb--rose {
+      width: 42vmax;
+      height: 42vmax;
+      top: 35%;
+      left: 38%;
+      background: radial-gradient(circle, rgba(176, 140, 96, .38), transparent 64%);
+      animation: cr-float-3 38s ease-in-out infinite;
+    }
+
+    @keyframes cr-float-1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-6%, 4%) scale(1.08);
+      }
+    }
+
+    @keyframes cr-float-2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(7%, -5%) scale(1.06);
+      }
+    }
+
+    @keyframes cr-float-3 {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate(-4%, 7%) scale(1.1);
+      }
+    }
+
+    /* محتوا روی لایه‌ی بلور */
+    #credits-page>*:not(.cr-bg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- هدر ---------- */
+    #credits-page .cr-top {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 26px 32px 22px;
+      border-top: 1px solid var(--cr-line);
+      border-bottom: 1px solid var(--cr-line);
+      background: linear-gradient(to bottom, rgba(8, 8, 10, .4), transparent);
+    }
+
+    #credits-page .cr-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      color: var(--cr-ink);
+    }
+
+    #credits-page .cr-brand svg {
+      width: 18px;
+      height: 15px;
+      fill: var(--cr-ink);
+    }
+
+    #credits-page .cr-meta {
+      margin-inline-start: auto;
+      font-family: var(--cr-mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      color: var(--cr-mid);
+      text-transform: uppercase;
+    }
+
+    #credits-page .cr-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    #credits-page .cr-nav a {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 14px;
+      border: 1px solid var(--cr-line-strong);
+      border-radius: 99px;
+      color: var(--cr-ink);
+      text-decoration: none;
+      font-family: var(--cr-mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    #credits-page .cr-nav a:hover {
+      background: var(--cr-gold);
+      color: var(--cr-bg);
+      border-color: var(--cr-gold);
+    }
+
+    /* ---------- مقدمه ---------- */
+    #credits-page .cr-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      padding: clamp(64px, 11vh, 130px) clamp(20px, 5vw, 60px) clamp(40px, 6vh, 64px);
+    }
+
+    #credits-page .cr-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--cr-mono);
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--cr-gold);
+    }
+
+    #credits-page .cr-eyebrow::before,
+    #credits-page .cr-eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      opacity: .55;
+    }
+
+    #credits-page .cr-intro h1 {
+      font-family: var(--cr-fa-display);
+      font-size: clamp(40px, 7.4vw, 90px);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.4;
+      color: var(--cr-ink);
+    }
+
+    #credits-page .cr-intro h1 em {
+      font-style: normal;
+      font-weight: 400;
+      background: linear-gradient(135deg, #f5e3b8 0%, var(--cr-gold) 55%, #9b7a44 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 30px rgba(201, 165, 102, .28));
+    }
+
+    #credits-page .cr-intro p {
+      max-width: 420px;
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 2;
+      color: var(--cr-mid);
+    }
+
+    #credits-page .cr-scroll-hint {
+      margin-top: 10px;
+      font-family: var(--cr-mono);
+      font-size: 10.5px;
+      letter-spacing: .22em;
+      color: var(--cr-mid);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #credits-page .cr-scroll-hint span {
+      display: inline-block;
+      animation: cr-nudge 2.2s var(--cr-ease) infinite;
+    }
+
+    @keyframes cr-nudge {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .5;
+      }
+
+      50% {
+        transform: translateY(4px);
+        opacity: 1;
+      }
+    }
+
+    /* ---------- خط جداکننده ---------- */
+    #credits-page .cr-rule {
+      position: relative;
+      height: 1px;
+      margin: 0 32px;
+      background: linear-gradient(to right, transparent, var(--cr-line) 15%, var(--cr-line) 85%, transparent);
+    }
+
+    #credits-page .cr-rule::after {
+      content: "+";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 0 .5em;
+      background: var(--cr-bg);
+      font-family: var(--cr-mono);
+      font-size: 12px;
+      color: var(--cr-mid);
+      line-height: 1;
+    }
+
+    /* ---------- صحنه‌ی اسکرول ---------- */
+    #credits-page .cr-stage {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      padding: 0 32px;
+    }
+
+    #credits-page .cr-side {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: var(--cr-mono);
+      font-size: 10px;
+      letter-spacing: .44em;
+      color: var(--cr-dim);
+      white-space: nowrap;
+      pointer-events: none;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    #credits-page .cr-side--left {
+      left: 16px;
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    #credits-page .cr-side--right {
+      right: 16px;
+    }
+
+    #credits-page .cr-viewport {
+      position: relative;
+      height: 100%;
+      width: min(680px, 100%);
+      margin: 0 auto;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom,
+          transparent 0%, #000 14%, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to bottom,
+          transparent 0%, #000 14%, #000 86%, transparent 100%);
+    }
+
+    /* ==================================================================
+     نوار تیتراژ — duration توسط JS محاسبه می‌شود
+     در ابتدا paused است و فقط وقتی در دید باشد اجرا می‌شود
+     ================================================================== */
+    #credits-page .cr-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 0 1rem;
+      will-change: transform;
+      animation: cr-scroll var(--cr-duration) linear infinite;
+      animation-play-state: paused;
+    }
+
+    @keyframes cr-scroll {
+      from {
+        transform: translateY(100vh);
+      }
+
+      to {
+        transform: translateY(-100%);
+      }
+    }
+
+    #credits-page .cr-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ---------- پایان ---------- */
+    #credits-page .cr-end {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 3rem 0 4.5rem;
+      text-align: center;
+    }
+
+    #credits-page .cr-end-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--cr-gold), transparent);
+      opacity: .7;
+    }
+
+    #credits-page .cr-end-label {
+      font-family: var(--cr-fa-accent);
+      font-size: clamp(3.4rem, 9vw, 6.4rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.8;
+      padding-top: .1em;
+      text-indent: 0;
+      background: linear-gradient(135deg, #f0dca9 0%, #c9a566 45%, #8d6d3c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 34px rgba(201, 165, 102, .35));
+    }
+
+    #credits-page .cr-end-sub {
+      font-family: var(--cr-mono);
+      font-size: 10px;
+      letter-spacing: .3em;
+      color: var(--cr-mid);
+      text-transform: uppercase;
+    }
+
+    /* ---------- سرتیتر بخش‌ها ---------- */
+    #credits-page .cr-section {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 2.4rem 0 1rem;
+      font-family: var(--cr-mono);
+      font-size: 10.5px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    #credits-page .cr-section-index {
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: var(--cr-gold);
+      padding: 2px 7px;
+      border: 1px solid rgba(201, 165, 102, .3);
+      border-radius: 4px;
+      line-height: 1;
+    }
+
+    #credits-page .cr-section-title {
+      font-family: var(--cr-fa-display);
+      font-size: 17px;
+      letter-spacing: 0;
+      color: var(--cr-ink);
+      font-weight: 400;
+      direction: rtl;
+    }
+
+    #credits-page .cr-section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--cr-line), transparent);
+    }
+
+    /* ---------- آیتم‌ها ---------- */
+    #credits-page .cr-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 1.35rem 0;
+      text-align: center;
+    }
+
+    #credits-page .cr-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--cr-fa);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--cr-gold);
+    }
+
+    #credits-page .cr-role::before,
+    #credits-page .cr-role::after {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+      opacity: .4;
+    }
+
+    #credits-page .cr-name {
+      font-family: var(--cr-fa-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--cr-ink);
+    }
+
+    #credits-page .cr-name+.cr-name {
+      margin-top: .15rem;
+    }
+
+    #credits-page .cr-item--lead .cr-name {
+      font-family: var(--cr-fa-display);
+      font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+      font-weight: 400;
+      line-height: 1.5;
+      margin-top: .15rem;
+    }
+
+    #credits-page .cr-item--lead .cr-role {
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    /* ---------- تشکر ---------- */
+    #credits-page .cr-thanks {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 3rem 0 5rem;
+      text-align: center;
+    }
+
+    #credits-page .cr-thanks-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--cr-line-strong), transparent);
+    }
+
+    #credits-page .cr-thanks-sub {
+      font-family: var(--cr-mono);
+      font-size: 10px;
+      letter-spacing: .44em;
+      color: var(--cr-gold);
+      text-transform: uppercase;
+      opacity: .9;
+    }
+
+    #credits-page .cr-thanks-text {
+      font-family: var(--cr-fa-display);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--cr-ink);
+      line-height: 1.8;
+    }
+
+    #credits-page .cr-thanks-mono {
+      font-family: var(--cr-mono);
+      font-size: 10px;
+      letter-spacing: .32em;
+      color: var(--cr-mid);
+      text-transform: uppercase;
+    }
+
+    /* ---------- فوتر ---------- */
+    #credits-page .cr-foot {
+      direction: ltr;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 20px;
+      margin: 0 32px;
+      padding: 26px 0 44px;
+      border-top: 1px solid var(--cr-line);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #credits-page .cr-foot p {
+      direction: rtl;
+      color: var(--cr-mid);
+      max-width: 22em;
+      font-weight: 300;
+    }
+
+    #credits-page .cr-foot p .bi-heart-fill {
+      color: #e2556b;
+      font-size: 12px;
+      vertical-align: -1px;
+      margin: 0 2px;
+    }
+
+    #credits-page .cr-foot-mid {
+      justify-self: center;
+      font-family: var(--cr-mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      color: var(--cr-dim);
+      text-transform: uppercase;
+    }
+
+    #credits-page .cr-foot-mid s {
+      text-decoration: none;
+      color: var(--cr-line-strong);
+      margin: 0 .8em;
+    }
+
+    #credits-page .cr-foot-right {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--cr-mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      color: var(--cr-ink);
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color .25s;
+    }
+
+    #credits-page .cr-foot-right:hover {
+      color: var(--cr-gold);
+    }
+
+    #credits-page .cr-foot-right::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      transition: width .3s var(--cr-ease);
+    }
+
+    #credits-page .cr-foot-right:hover::after {
+      width: 34px;
+    }
+
+    /* ---------- ریسپانسیو ---------- */
+    @media (max-width:760px) {
+      #credits-page .cr-top {
+        padding: 18px 18px 16px;
+      }
+
+      #credits-page .cr-meta {
+        display: none;
+      }
+
+      #credits-page .cr-rule {
+        margin: 0 18px;
+      }
+
+      #credits-page .cr-stage {
+        padding: 0 18px;
+      }
+
+      #credits-page .cr-side {
+        display: none;
+      }
+
+      #credits-page .cr-item {
+        padding: 1.05rem 0;
+      }
+
+      #credits-page .cr-section {
+        padding: 1.8rem 0 .8rem;
+      }
+
+      #credits-page .cr-end {
+        padding: 2rem 0 3rem;
+      }
+
+      #credits-page .cr-end-line {
+        height: 44px;
+      }
+
+      #credits-page .cr-thanks {
+        padding: 2rem 0 3.5rem;
+      }
+
+      #credits-page .cr-foot {
+        grid-template-columns: 1fr;
+        margin: 0 18px;
+        gap: 14px;
+        padding-bottom: 36px;
+      }
+
+      #credits-page .cr-foot-mid {
+        justify-self: start;
+      }
+
+      #credits-page .cr-foot-right {
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #credits-page .cr-stage {
+        height: auto;
+        padding: 2rem 0;
+      }
+
+      #credits-page .cr-viewport {
+        height: auto;
+        overflow: visible;
+        -webkit-mask-image: none;
+        mask-image: none;
+        width: 100%;
+      }
+
+      #credits-page .cr-track {
+        animation: none;
+        transform: none;
+        position: static;
+      }
+
+      #credits-page .cr-scroll-hint span {
+        animation: none;
+      }
+
+      #credits-page .cr-orb {
+        animation: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       بخش ۱ : صحنه‌ی سه‌بعدی VANTE
+       ویدیوها از آرایه‌ی WORK در اسکریپت پایین قابل تغییرند.
+       ============================================================ -->
+  <div id="vante" dir="ltr">
+    <div id="track">
+      <main class="vstage" id="vstage">
+        <h1 aria-label="Class 1271">
+          <div class="hl" id="l1" aria-hidden="true"><span>CLASS</span></div>
+          <div class="hl" id="l2" aria-hidden="true"><span>1271</span></div>
+        </h1>
+        <div id="cap">هدیه‌ای برای شما، سال آخر تحصیلی <br> 1405 - 1406</div>
+        <div id="glow"></div>
+        <div id="cross"><i class="bi bi-chevron-double-down" aria-hidden="true"></i></div>
+        <div id="rule"></div>
+        <canvas id="gl"></canvas>
+        <div id="vhint">Jafar Attar School &nbsp;→</div>
+        <header class="top">
+          <div class="logo">
+            Hesan developer
+          </div>
+          <div id="pager"></div>
+        </header>
+        <div id="name"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       بخش ۲ : گالری نواری
+       کلیک روی هر تصویر، همان کارت را درجا به حالت افقی باز می‌کند.
+       ============================================================ -->
+  <section id="gallery-page" dir="ltr" aria-label="Selected Images Gallery">
+    <section class="gallery">
+
+      <div class="gallery-header">
+        <div class="gh-left">
+          <span class="gh-kicker">CLASS 1271 / Visual Archive</span>
+          <h1>Our <em>Moments</em></h1>
+        </div>
+        <div class="gh-meta">
+          <span class="gh-counter"><b>06</b> / 06</span>
+          <span>Jafar Attar School</span>
+        </div>
+      </div>
+
+      <div class="gallery-window">
+        <div class="gallery-track" id="gtrack"></div>
+      </div>
+
+      <div class="gallery-controls">
+        <button id="gpauseBtn" type="button">Pause</button>
+        <button id="gplayBtn" type="button">Play</button>
+      </div>
+
+    </section>
+  </section>
+
+  <!-- ============================================================
+       بخش ۳ : تیتراژ پایانی
+       ============================================================ -->
+  <section id="credits-page" dir="rtl" aria-label="تیتراژ پایانی">
+
+    <div class="cr-bg" aria-hidden="true">
+      <span class="cr-orb cr-orb--gold"></span>
+      <span class="cr-orb cr-orb--blue"></span>
+      <span class="cr-orb cr-orb--rose"></span>
+    </div>
+
+    <div class="cr-intro">
+      <div class="cr-eyebrow">The End</div>
+      <p>عوامل و دست‌اندرکاران این مجموعه در ادامه تقدیم می‌شود.</p>
+      <div class="cr-scroll-hint">Scroll <span>↓</span></div>
+    </div>
+
+    <div class="cr-rule" aria-hidden="true"></div>
+
+    <div class="cr-stage">
+      <div class="cr-side cr-side--left" aria-hidden="true">Cast &amp; Crew</div>
+      <div class="cr-side cr-side--right" aria-hidden="true">Roll 01</div>
+
+      <div class="cr-viewport">
+        <div class="cr-track" id="crtrack">
+          <ul class="cr-list">
+
+            <li class="cr-end">
+              <span class="cr-end-line" aria-hidden="true"></span>
+              <span class="cr-end-label">پایان این دفتر</span>
+              <span class="cr-end-sub">The End</span>
+              <span class="cr-end-line" aria-hidden="true"></span>
+            </li>
+
+            <li class="cr-section">
+              <span class="cr-section-index">01</span>
+              <span class="cr-section-title">تولید</span>
+              <span class="cr-section-line" aria-hidden="true"></span>
+            </li>
+
+            <li class="cr-item cr-item--lead">
+              <div class="cr-role">کارگردان</div>
+              <div class="cr-name">حسام فتوحی</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">نویسنده</div>
+              <div class="cr-name">مدرسه جعفر عطار</div>
+            </li>
+
+            <li class="cr-section">
+              <span class="cr-section-index">02</span>
+              <span class="cr-section-title">تیم مدرسه (الف)</span>
+              <span class="cr-section-line" aria-hidden="true"></span>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">کاپیتان</div>
+              <div class="cr-name">سیاوش بیژنی</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">مهاجمان</div>
+              <div class="cr-name">ابوالفضل اصغری</div>
+              <div class="cr-name">امیر محمد کمالی</div>
+              <div class="cr-name">امیر حسین جنگی</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role"> هافبک و مدافع</div>
+              <div class="cr-name">محمد حسین آذری</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role"> دروازه بان</div>
+              <div class="cr-name">ابوالفضل برکچی</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">مربی تیم </div>
+              <div class="cr-name">پارکباز</div>
+            </li>
+
+            <li class="cr-section">
+              <span class="cr-section-index">03</span>
+              <span class="cr-section-title">تیم مدرسه (ب)</span>
+              <span class="cr-section-line" aria-hidden="true"></span>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">کاپیتان</div>
+              <div class="cr-name">عرفان زارع</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">مهاجمان</div>
+              <div class="cr-name">امیر علی رضایی</div>
+              <div class="cr-name">ابوالفضل نوری</div>
+
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role"> هافبک و مدافع</div>
+              <div class="cr-name">امیر علی رمضان پور</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role"> دروازه بان</div>
+              <div class="cr-name">ماهان پور صالحی</div>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">مربی تیم </div>
+              <div class="cr-name">پارکباز</div>
+            </li>
+
+
+            <li class="cr-section">
+              <span class="cr-section-index">04</span>
+              <span class="cr-section-title">دانش‌آموزان</span>
+              <span class="cr-section-line" aria-hidden="true"></span>
+            </li>
+
+            <li class="cr-item cr-item--lead">
+              <div class="cr-name">امیر علی رضایی</div>
+              <div class="cr-name">ابوالفضل نوری</div>
+              <div class="cr-name">ماهان پور صالحی</div>
+              <div class="cr-name">عرفان زارع</div>
+              <div class="cr-name">محمد حسین آذری</div>
+              <div class="cr-name">ابوالفضل برکچی</div>
+              <div class="cr-name">ابوالفضل اصغری</div>
+              <div class="cr-name">امیر محمد کمالی</div>
+              <div class="cr-name">امیر حسین جنگی</div>
+              <div class="cr-name">سیاوش بیژنی</div>
+              <div class="cr-name">علی درویش</div>
+              <div class="cr-name">امیر محمد خسروی</div>
+              <div class="cr-name">امیر محمد ملکی نژاد</div>
+              <div class="cr-name">ابوالفضل صیادی</div>
+              <div class="cr-name">مهدی اسماعیلی</div>
+              <div class="cr-name">امیر محمد زارع</div>
+              <div class="cr-name">سروش نامقی</div>
+              <div class="cr-name">نیکو اقبال</div>
+              <div class="cr-name">حسین حسینی</div>
+              <div class="cr-name">ماهان حسینی</div>
+              <div class="cr-name">آرش قلاسی</div>
+              <div class="cr-name">علیزاده</div>
+              <div class="cr-name">فواد تیموری</div>
+              <div class="cr-name">جواد مرتضوی</div>
+              <div class="cr-name">حمید رضا قربانی</div>
+              <div class="cr-name">رضا رمضانی</div>
+              <div class="cr-name">سید احمد محرابی</div>
+              <div class="cr-name">محمد رضا فکر آزاد</div>
+              <div class="cr-name">امیر طاهری</div>
+              <div class="cr-name">امیر علی طاهریان</div>
+              <div class="cr-name">محمد شفیع</div>
+            </li>
+
+
+
+
+
+            <li class="cr-section">
+              <span class="cr-section-index">05</span>
+              <span class="cr-section-title">تشکر</span>
+              <span class="cr-section-line" aria-hidden="true"></span>
+            </li>
+
+            <li class="cr-item">
+              <div class="cr-role">با تشکر از</div>
+              <div class="cr-name">همه‌ی همراهان</div>
+            </li>
+
+            <li class="cr-thanks">
+              <span class="cr-thanks-line" aria-hidden="true"></span>
+              <span class="cr-thanks-sub">Fin</span>
+              <p class="cr-thanks-text">از همراهی شما سپاسگزاریم</p>
+              <span class="cr-thanks-mono">Thank you for watching</span>
+              <span class="cr-thanks-line" aria-hidden="true"></span>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="cr-foot">
+      <p>پایان دفتر سه ساله مدرسه جعفر عطار - تهیه شده با <span><i class="bi bi-heart-fill" aria-hidden="true"></i></span>
+        <br> از طرف فتوحی</p>
+
+      <div class="cr-foot-mid"></div>
+      <a href="#" class="cr-foot-right">Back to top ↑</a>
+    </footer>
+
+  </section>
+
+  <!-- ============================================================
+       اسکریپت گالری
+       ============================================================ -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================================================================
+         ⬇⬇⬇  محل تغییر تصاویر گالری  ⬇⬇⬇
+         ================================================================
+         src    → آدرس تصویر
+         tag    → برچسب کوچک بالای عنوان
+         title  → عنوان نمایشی روی کارت
+         glow   → رنگ هاله به‌صورت RGB بدون rgba()
+         ================================================================ */
+      var galleryImages = [
+
+        /* ───── تصویر ۱ ───── */
+        {
+          src: "photo/1.jpg",
+          tag: "01 / Friends",
+          title: "دورهمی رفقا",
+          glow: "124,144,255"
+        },
+
+        /* ───── تصویر ۲ ───── */
+        {
+          src: "photo/2.jpg",
+          tag: "02 / Class Photo",
+          title: "عکس یادگاری کلاس",
+          glow: "255,170,120"
+        },
+
+        /* ───── تصویر ۳ ───── */
+        {
+          src: "photo/3.jpg",
+          tag: "03 / Memento",
+          title: "سال دهم، زنگ جامعه‌شناسی",
+          glow: "78,186,255"
+        },
+
+        /* ───── تصویر ۴ ───── */
+        {
+          src: "photo/4.jpg",
+          tag: "04 / Memento",
+          title: "سال دهم، زنگ ادبیات فارسی",
+          glow: "94,214,148"
+        },
+
+        /* ───── تصویر ۵ ───── */
+        {
+          src: "photo/IMG_20261207_132201_180.jpg",
+          tag: "05 / Memory",
+          title: "عکس گروهی کلاس",
+          glow: "255,196,128"
+        },
+
+        /* ───── تصویر ۶ ───── */
+        {
+          src: "photo/IMG_20261207_132201_363.jpg",
+          tag: "06 / Memory",
+          title: "خاطره‌ی آخر سال",
+          glow: "168,124,255"
+        }
+
+      ];
+      /* ⬆⬆⬆  پایان محل تغییر تصاویر  ⬆⬆⬆ */
+
+
+      /* ---------- المان‌ها ---------- */
+      var galleryPage = document.getElementById("gallery-page");
+      var track = document.getElementById("gtrack");
+      var pauseBtn = document.getElementById("gpauseBtn");
+      var playBtn = document.getElementById("gplayBtn");
+      var galleryWindow = document.querySelector("#gallery-page .gallery-window");
+
+      if (!galleryPage || !track || !pauseBtn || !playBtn) return;
+
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- ساخت کارت ---------- */
+      function createCard(item) {
+        var card = document.createElement("div");
+        card.className = "gallery-card";
+        card.style.setProperty("--glow", item.glow || "255,255,255");
+
+        /* دسترس‌پذیری */
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", "بزرگ‌نمایی " + item.title);
+        card.setAttribute("aria-expanded", "false");
+
+        var img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.draggable = false;
+
+        var glow = document.createElement("span");
+        glow.className = "card-glow";
+        glow.setAttribute("aria-hidden", "true");
+
+        var glare = document.createElement("span");
+        glare.className = "card-glare";
+        glare.setAttribute("aria-hidden", "true");
+
+        var shine = document.createElement("span");
+        shine.className = "card-shine";
+        shine.setAttribute("aria-hidden", "true");
+
+        var info = document.createElement("div");
+        info.className = "card-info";
+        info.innerHTML =
+          '<span class="ci-tag">' + item.tag + '</span>' +
+          "<h3>" + item.title + "</h3>";
+
+        card.appendChild(img);
+        card.appendChild(glow);
+        card.appendChild(glare);
+        card.appendChild(shine);
+        card.appendChild(info);
+
+        card.addEventListener("pointermove", function (e) {
+          var rect = card.getBoundingClientRect();
+          var nx = (e.clientX - rect.left) / rect.width;
+          var ny = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty("--mx", (nx * 100).toFixed(2) + "%");
+          card.style.setProperty("--my", (ny * 100).toFixed(2) + "%");
+        });
+
+        return card;
+      }
+
+      galleryImages.forEach(function (item) {
+        track.appendChild(createCard(item));
+      });
+
+      /* ---------- کپی برای حرکت بی‌نهایت ---------- */
+      var originalCards = Array.prototype.slice.call(track.children);
+
+      originalCards.forEach(function (card) {
+        var clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.setAttribute("tabindex", "-1");
+        var cloneImg = clone.querySelector("img");
+        if (cloneImg) cloneImg.alt = "";
+        track.appendChild(clone);
+      });
+
+
+      /* ================================================================
+         ⬇⬇⬇  سیستم حرکت نوار با شتاب اسکرول  ⬇⬇⬇
+         ================================================================ */
+      var strip = {
+        x: 0,
+        cycle: 0,
+        velocity: 0,
+        mult: 1,
+        baseSpeed: 0.55,
+        scrollBoost: 0.15,
+        damp: 0.92,
+        maxBoost: 60,
+        paused: false,
+        isHovering: false,
+        isOpen: false,          /* وقتی تصویری باز است نوار کاملاً متوقف می‌شود */
+        lastScrollY: window.scrollY || window.pageYOffset || 0,
+        lastTime: 0,
+        ready: false
+      };
+
+      function measureStrip() {
+        var total = track.children.length;
+        if (total < 2) return;
+        var half = Math.floor(total / 2);
+        var first = track.children[0];
+        var clone = track.children[half];
+        if (!first || !clone) return;
+        var w = clone.offsetLeft - first.offsetLeft;
+        if (w > 0) {
+          strip.cycle = w;
+          strip.ready = true;
+          while (strip.x <= -strip.cycle) strip.x += strip.cycle;
+          while (strip.x > 0) strip.x -= strip.cycle;
+        }
+      }
+
+      if (galleryWindow) {
+        galleryWindow.addEventListener("pointerenter", function () { strip.isHovering = true; });
+        galleryWindow.addEventListener("pointerleave", function () { strip.isHovering = false; });
+      }
+
+      pauseBtn.addEventListener("click", function () { strip.paused = true; });
+      playBtn.addEventListener("click", function () { strip.paused = false; });
+
+      function stripLoop(now) {
+        if (!strip.ready) {
+          requestAnimationFrame(stripLoop);
+          return;
+        }
+
+        if (!strip.lastTime) strip.lastTime = now;
+        var dt = Math.min(50, now - strip.lastTime);
+        strip.lastTime = now;
+        var f = dt / 16;
+
+        var sy = window.scrollY || window.pageYOffset || 0;
+        var dy = sy - strip.lastScrollY;
+        strip.lastScrollY = sy;
+
+        if (strip.paused || strip.isOpen) {
+          strip.velocity = 0;
+        } else {
+          strip.velocity *= Math.pow(strip.damp, f);
+          strip.velocity += dy * strip.scrollBoost;
+          if (strip.velocity > strip.maxBoost) strip.velocity = strip.maxBoost;
+          if (strip.velocity < -strip.maxBoost) strip.velocity = -strip.maxBoost;
+        }
+
+        var targetMult = (strip.paused || strip.isHovering || strip.isOpen) ? 0 : 1;
+        strip.mult += (targetMult - strip.mult) * Math.min(1, 0.18 * f);
+        if (targetMult === 0 && strip.mult < 0.002) strip.mult = 0;
+        if (targetMult === 1 && strip.mult > 0.998) strip.mult = 1;
+
+        var dx = -(strip.baseSpeed + strip.velocity) * strip.mult * f;
+        strip.x += dx;
+
+        while (strip.x <= -strip.cycle) strip.x += strip.cycle;
+        while (strip.x > 0) strip.x -= strip.cycle;
+
+        track.style.transform = "translate3d(" + strip.x.toFixed(2) + "px,0,0)";
+
+        requestAnimationFrame(stripLoop);
+      }
+
+      if (!reduceMotion) {
+        measureStrip();
+        if (strip.ready) {
+          strip.x = -strip.cycle / 2;
+          track.style.transform = "translate3d(" + strip.x.toFixed(2) + "px,0,0)";
+        }
+        requestAnimationFrame(stripLoop);
+
+        window.addEventListener("resize", measureStrip);
+        window.addEventListener("load", measureStrip);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(measureStrip);
+        }
+        setTimeout(measureStrip, 700);
+      }
+
+
+      /* ================================================================
+         ⬇⬇⬇  بزرگ‌نمایی درجا: کلیک روی کارت → باز شدن افقی همان‌جا
+         ================================================================
+         رویکرد FLIP:
+           ۱. کارت اصلی پنهان می‌شود.
+           ۲. یک کلون شناور دقیقاً روی موقعیت کارت قرار می‌گیرد.
+           ۳. کلون با انیمیشن به یک قاب افقی در مرکز صفحه بزرگ می‌شود.
+           ۴. با کلیک روی ضربدر / پرده / Esc، همان مسیر برعکس طی می‌شود.
+         ================================================================ */
+      var zoom = {
+        open: false,
+        card: null,
+        overlay: null,
+        veil: null,
+        prevOverflow: "",
+        prevPadding: "",
+        keyHandler: null,
+        timer: null
+      };
+
+      function openZoom(card) {
+        if (zoom.open || !card) return;
+
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+
+        /* پرده‌ی پشت */
+        var veil = document.createElement("div");
+        veil.className = "zoom-veil";
+        veil.setAttribute("aria-hidden", "true");
+
+        /* کلون شناور کارت */
+        var clone = card.cloneNode(true);
+        clone.classList.add("zoom-card");
+        clone.classList.remove("is-zoomed");
+        clone.removeAttribute("role");
+        clone.removeAttribute("tabindex");
+        clone.removeAttribute("aria-label");
+        clone.removeAttribute("aria-expanded");
+
+        clone.style.position = "fixed";
+        clone.style.margin = "0";
+        clone.style.left = r.left + "px";
+        clone.style.top = r.top + "px";
+        clone.style.width = r.width + "px";
+        clone.style.height = r.height + "px";
+        clone.style.borderRadius = "14px";
+
+        /* دکمه‌ی بستن */
+        var closeEl = document.createElement("button");
+        closeEl.type = "button";
+        closeEl.className = "zoom-close";
+        closeEl.setAttribute("aria-label", "بستن تصویر");
+        closeEl.innerHTML = "&times;";
+        closeEl.addEventListener("click", function (e) {
+          e.stopPropagation();
+          closeZoom();
+        });
+        clone.appendChild(closeEl);
+
+        galleryPage.appendChild(veil);
+        galleryPage.appendChild(clone);
+
+        card.classList.add("is-zoomed");
+        card.setAttribute("aria-expanded", "true");
+
+        zoom.open = true;
+        zoom.card = card;
+        zoom.overlay = clone;
+        zoom.veil = veil;
+        strip.isOpen = true;
+
+        /* قفل اسکرول صفحه تا موقعیت کارت جابه‌جا نشود */
+        var sw = window.innerWidth - document.documentElement.clientWidth;
+        zoom.prevOverflow = document.documentElement.style.overflow;
+        zoom.prevPadding = document.documentElement.style.paddingRight;
+        document.documentElement.style.overflow = "hidden";
+        if (sw > 0) document.documentElement.style.paddingRight = sw + "px";
+
+        /* محاسبه‌ی قاب افقی مقصد */
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        var aspect = 16 / 10;
+        var maxW = Math.min(vw * 0.9, 1040);
+        var maxH = Math.min(vh * 0.74, maxW / aspect);
+        var tw = maxW;
+        var th = tw / aspect;
+        if (th > maxH) { th = maxH; tw = th * aspect; }
+        var left = (vw - tw) / 2;
+        var top = (vh - th) / 2;
+
+        /* اعمال با یک فریم تأخیر تا transition اجرا شود */
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            veil.classList.add("is-on");
+            clone.style.left = left + "px";
+            clone.style.top = top + "px";
+            clone.style.width = tw + "px";
+            clone.style.height = th + "px";
+            clone.style.borderRadius = "16px";
+          });
+        });
+
+        /* بستن با کلیک روی پرده */
+        veil.addEventListener("click", closeZoom);
+
+        /* بستن با Esc */
+        zoom.keyHandler = function (e) {
+          if (e.key === "Escape") closeZoom();
+        };
+        document.addEventListener("keydown", zoom.keyHandler);
+      }
+
+      function closeZoom() {
+        if (!zoom.open) return;
+
+        var clone = zoom.overlay;
+        var veil = zoom.veil;
+        var card = zoom.card;
+
+        zoom.open = false;
+        strip.isOpen = true; /* تا پایان انیمیشن بسته‌شدن، نوار ثابت بماند */
+
+        if (zoom.keyHandler) {
+          document.removeEventListener("keydown", zoom.keyHandler);
+          zoom.keyHandler = null;
+        }
+
+        /* بازگرداندن اسکرول */
+        document.documentElement.style.overflow = zoom.prevOverflow || "";
+        document.documentElement.style.paddingRight = zoom.prevPadding || "";
+
+        /* مسیر بازگشت به کارت اصلی */
+        var r = card.getBoundingClientRect();
+        clone.style.left = r.left + "px";
+        clone.style.top = r.top + "px";
+        clone.style.width = r.width + "px";
+        clone.style.height = r.height + "px";
+        clone.style.borderRadius = "14px";
+        veil.classList.remove("is-on");
+
+        var finished = false;
+        function finish() {
+          if (finished) return;
+          finished = true;
+          if (zoom.timer) { clearTimeout(zoom.timer); zoom.timer = null; }
+
+          if (clone.parentNode) clone.parentNode.removeChild(clone);
+          if (veil.parentNode) veil.parentNode.removeChild(veil);
+
+          card.classList.remove("is-zoomed");
+          card.setAttribute("aria-expanded", "false");
+
+          zoom.card = null;
+          zoom.overlay = null;
+          zoom.veil = null;
+
+          strip.isOpen = false;
+          strip.lastScrollY = window.scrollY || window.pageYOffset || 0;
+          measureStrip();
+        }
+
+        if (reduceMotion) {
+          finish();
+        } else {
+          zoom.timer = setTimeout(finish, 620);
+        }
+      }
+
+      /* کلیک روی نوار */
+      track.addEventListener("click", function (event) {
+        var card = event.target.closest(".gallery-card");
+        if (!card) return;
+        openZoom(card);
+      });
+
+      /* باز کردن با کیبورد */
+      track.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        var card = event.target.closest(".gallery-card");
+        if (!card) return;
+        event.preventDefault();
+        openZoom(card);
+      });
+
+      /* ⬆⬆⬆  پایان بزرگ‌نمایی درجا  ⬆⬆⬆ */
+    })();
+  </script>
+
+  <!-- ============================================================
+       اسکریپت تیتراژ — محاسبه‌ی مدت و توقف در خارج از دید
+       ============================================================ -->
+  <script>
+    (function () {
+      "use strict";
+
+      var section = document.getElementById("credits-page");
+      if (!section) return;
+      var crTrack = section.querySelector(".cr-track");
+      if (!crTrack) return;
+
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) return;
+
+      /* ⬇ سرعت خواندن: پیکسل بر ثانیه — کمتر = کندتر، بیشتر = سریع‌تر */
+      var PX_PER_SECOND = 45;
+
+      function setDuration() {
+        var h = crTrack.scrollHeight;
+        if (!h) return;
+        var totalDistance = window.innerHeight + h;
+        var duration = totalDistance / PX_PER_SECOND;
+        if (duration < 20) duration = 20;
+        if (duration > 300) duration = 300;
+        crTrack.style.animationDuration = duration.toFixed(1) + "s";
+      }
+
+      crTrack.style.animationPlayState = "paused";
+
+      setDuration();
+      window.addEventListener("resize", setDuration);
+      window.addEventListener("load", setDuration);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(setDuration);
+      }
+      setTimeout(setDuration, 700);
+
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            crTrack.style.animationPlayState = e.isIntersecting ? "running" : "paused";
+          });
+        }, { threshold: 0.01, rootMargin: "100px 0px" });
+        obs.observe(section);
+      } else {
+        crTrack.style.animationPlayState = "running";
+      }
+    })();
+  </script>
+
+  <!-- ============================================================
+       اسکریپت VANTE
+       ============================================================ -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    // const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/';
+    const R2 = '';
+    const WORK = [
+    /* ───── تصویر ۱ ───── */['دورهمی رفقا', 'photo/1.jpg'],
+    /* ───── تصویر ۲ ───── */['عکس یادگاری کلاس', 'photo/2.jpg'],
+    /* ───── تصویر ۳ ───── */['سال دهم، زنگ جامعه‌شناسی', 'photo/3.jpg'],
+    /* ───── تصویر ۴ ───── */['سال دهم، زنگ ادبیات فارسی', 'photo/4.jpg'],
+    /* ───── تصویر ۵ ───── */['عکس گروهی کلاس', 'photo/IMG_20261207_132201_180.jpg'],
+    /* ───── تصویر ۶ ───── */['خاطره‌ی آخر سال', 'photo/IMG_20261207_132201_363.jpg']
+    ];
+
+    const $ = id => document.getElementById(id);
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const mix = (a, b, t) => a + (b - a) * t;
+    const ease = t => t * t * (3 - 2 * t);
+    const out = t => 1 - (1 - t) ** 3;
+    const span = (p, a, b) => clamp((p - a) / (b - a));
+
+    const canvas = $('gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setClearColor(0, 0);
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    const scene = new THREE.Scene();
+    const FOV = 35, camera = new THREE.PerspectiveCamera(FOV, 1, .1, 100);
+
+    let path, PATH_L = 1;
+    const SAMPLES = 1200, pathP = [], pathT = [];
+    const PH0 = -1.5, PH1 = Math.PI * 2 + 1.35;
+
+    function buildPath() {
+      const pts = [];
+      for (let i = 0; i <= 160; i++) {
+        const t = i / 160, ph = mix(PH0, PH1, t), cs = Math.cos(ph), u = 2 * t - 1;
+        const depth = cs > 0 ? 7.6 + 16.4 * cs ** .9 : 7.6 + 2.2 * cs;
+        const edge = .84 + .5 * span(.14 - t, 0, .14) + .8 * span(t, .84, 1);
+        pts.push(new THREE.Vector3(edge * Math.sin(ph) * depth * .561, .5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * .63, -depth));
+      }
+      path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+      path.arcLengthDivisions = 1500;
+      PATH_L = path.getLength();
+      pathP.length = pathT.length = 0;
+      for (let i = 0; i <= SAMPLES; i++) {
+        const u = i / SAMPLES;
+        pathP.push(path.getPointAt(u));
+        pathT.push(path.getTangentAt(u));
+      }
+    }
+
+    const at = (s, op, ot) => {
+      const f = clamp(s / PATH_L) * SAMPLES;
+      const i = Math.min(SAMPLES - 1, Math.floor(f));
+      const k = f - i;
+      op.lerpVectors(pathP[i], pathP[i + 1], k);
+      ot.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+    };
+
+    const CARD_W = 2.1, CARD_H = 1.32, GAP = .03, STEP = CARD_W + GAP, NX = 28, NY = 3;
+    const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+    const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius;varying vec2 vUv;
+  void main(){
+    vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+    float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+    float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+    if(a<.01)discard;
+    vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+    vec3 c=mix(vec3(.075),texture2D(map,(uv-.5)*cover+.5).rgb,ready);
+    float edge=smoothstep(-.012-px,-.012,d);
+    gl_FragColor=vec4(mix(c,vec3(1.),edge*.1),a);
+  }`;
+
+    /* وقتی فایل index.html مستقیم (file://) باز شود، بارگذاری تصویر محلی در WebGL خطا می‌دهد.
+       در این حالت از نسخه‌ی embed شده در photo-embed.js استفاده می‌کنیم. */
+    if (location.protocol === 'file:' && !window.VANTE_IMAGES) {
+      await new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'photo-embed.js';
+        s.onload = s.onerror = () => resolve();
+        document.head.appendChild(s);
+      });
+    }
+    const imgSrc = (src) => {
+      if (location.protocol === 'file:' && window.VANTE_IMAGES && window.VANTE_IMAGES[src]) return window.VANTE_IMAGES[src];
+      return R2 + src;
+    };
+
+    const loader = new THREE.TextureLoader();
+    const cards = WORK.map(([title, src], i) => {
+      const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: vs,
+        fragmentShader: fs,
+        transparent: true,
+        side: THREE.DoubleSide,
+        uniforms: {
+          map: { value: null },
+          cover: { value: new THREE.Vector2(1, 1) },
+          aspect: { value: CARD_W / CARD_H },
+          ready: { value: 0 },
+          radius: { value: .018 }
+        }
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+      const c = { i, title, tex: null, geo, mat, mesh, rect: null };
+      loader.load(imgSrc(src), (tex) => {
+        tex.colorSpace = THREE.NoColorSpace;
+        tex.minFilter = THREE.LinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+        const va = tex.image.width / tex.image.height, ca = CARD_W / CARD_H;
+        c.tex = tex;
+        mat.uniforms.map.value = tex;
+        mat.uniforms.cover.value.set(va > ca ? ca / va : 1, va > ca ? 1 : va / ca);
+        mat.uniforms.ready.value = 1;
+      });
+      return c;
+    });
+
+    const GZ = 8;
+    let W = 1, H = 1, asp = 1, cols = 3, rows = 2, tanH = .3153;
+
+    function resize() {
+      W = innerWidth;
+      H = innerHeight;
+      asp = W / H;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(W, H, false);
+      camera.aspect = asp;
+      camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV;
+      camera.updateProjectionMatrix();
+      tanH = Math.tan(camera.fov * Math.PI / 360);
+      cols = asp < .9 ? 2 : 3;
+      rows = asp < .9 ? 3 : 2;
+    }
+
+    addEventListener('resize', resize);
+    resize();
+    buildPath();
+
+    function grid(i) {
+      const vh = 2 * GZ * tanH, vw = vh * asp, gw = vw * (cols === 3 ? .74 : .88), gap = gw * .017;
+      const cw = (gw - gap * (cols - 1)) / cols;
+      const ch = cw / (CARD_W / CARD_H);
+      const gh = ch * rows + gap * 1.6 * (rows - 1);
+      const c = i % cols, r = Math.floor(i / cols);
+      return {
+        x: -gw / 2 + cw / 2 + c * (cw + gap),
+        y: gh / 2 - ch / 2 - r * (ch + gap * 1.6),
+        w: cw, h: ch, vw, vh, c, r
+      };
+    }
+
+    let target = 0, p = 0, frozen = false;
+    const readScroll = () => {
+      const t = $('track');
+      const total = t.offsetHeight - innerHeight;
+      target = clamp(scrollY / (total > 0 ? total : 1));
+    };
+    addEventListener('scroll', readScroll, { passive: true });
+    readScroll();
+
+    const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
+
+    function poseRibbon(c, head) {
+      const pos = c.geo.attributes.position, centre = head - c.i * STEP;
+      for (let iy = 0; iy <= NY; iy++) {
+        for (let ix = 0; ix <= NX; ix++) {
+          const k = iy * (NX + 1) + ix, lu = ix / NX - .5, lv = .5 - iy / NY;
+          at(centre + lu * CARD_W, op, ot);
+          up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+          vp.copy(op).addScaledVector(up, lv * CARD_H);
+          pos.setXYZ(k, vp.x, vp.y, vp.z);
+        }
+      }
+      pos.needsUpdate = true;
+    }
+
+    function poseGrid(c, q) {
+      const g = grid(c.i), pos = c.geo.attributes.position;
+      const visCols = Math.min(cols, cards.length);
+      const dx = (g.c - (visCols - 1) / 2) * 1.2, dy = g.r < rows / 2 ? 1 : -1;
+      const ox = dx * g.vw * .62 * (1 - q);
+      const oy = dy * g.vh * (g.c === 1 ? .95 : .34) * (1 - q);
+      const tilt = (1 - q) * .22 * (g.c - 1 || .5) * dy;
+      const cs = Math.cos(tilt), sn = Math.sin(tilt);
+      for (let iy = 0; iy <= NY; iy++) {
+        for (let ix = 0; ix <= NX; ix++) {
+          const k = iy * (NX + 1) + ix;
+          const x = (ix / NX - .5) * g.w, y = (.5 - iy / NY) * g.h;
+          pos.setXYZ(
+            k,
+            g.x + ox + x * cs - y * sn,
+            g.y + oy + x * sn + y * cs,
+            -GZ - (1 - q) * .6 * Math.sin(ix / NX * Math.PI)
+          );
+        }
+      }
+      pos.needsUpdate = true;
+      c.rect = g;
+    }
+
+    const RIB_A = .14, RIB_B = .63;
+
+    function render() {
+      const pp = p;
+      const rise = 1 - out(span(pp, 0, .12));
+      const run = mix(-50, 76, span(pp, 0, .58));
+      $('l1').style.transform = `translate3d(${run}vw,${rise * 34}vh,0)`;
+      $('l2').style.transform = `translate3d(${-run}vw,${rise * 34}vh,0)`;
+
+      const capA = 1 - span(pp, .52, .57);
+      $('cap').style.opacity = capA;
+      $('cap').style.transform = `translate(-50%,calc(-50% + ${rise * 34}vh))`;
+
+      const intro = 1 - span(pp, 0, .05);
+      for (const id of ['vhint', 'pager', 'cross', 'glow']) {
+        $(id).style.opacity = intro;
+      }
+
+      $('rule').style.transform = `scaleX(${ease(span(pp, .72, .86))})`;
+      $('rule').style.top = '50%';
+
+      const pr = span(pp, RIB_A, RIB_B);
+      const head = mix(0, PATH_L + cards.length * STEP, pr);
+
+      for (const c of cards) {
+        const s = head - c.i * STEP, end = PATH_L - CARD_W;
+        if (s < end) {
+          c.mesh.visible = s > CARD_W;
+          c.rect = null;
+          if (c.mesh.visible) poseRibbon(c, head);
+        } else if (c.i < cols * rows) {
+          const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / (PATH_L + cards.length * STEP));
+          const q = out(span(pp, st, st + .13));
+          c.mesh.visible = q > .001;
+          if (c.mesh.visible) poseGrid(c, q);
+        } else {
+          c.mesh.visible = false;
+          c.rect = null;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    const nameEl = $('name');
+
+    $('vstage').addEventListener('pointermove', e => {
+      let hit = null;
+      if (p > .86) {
+        const nx = (e.clientX / W - .5), ny = (.5 - e.clientY / H);
+        for (const c of cards) {
+          const g = c.rect;
+          if (!g) continue;
+          const x = nx * g.vw, y = ny * g.vh;
+          if (Math.abs(x - g.x) < g.w / 2 && Math.abs(y - g.y) < g.h / 2) hit = c;
+        }
+      }
+      nameEl.style.opacity = hit ? 1 : 0;
+      if (hit) {
+        nameEl.textContent = hit.title;
+        nameEl.style.transform = `translate(${e.clientX + 14}px,${e.clientY + 16}px)`;
+      }
+    });
+
+    function loop() {
+      if (!frozen) {
+        p += (target - p) * .09;
+        if (Math.abs(target - p) < .00005) p = target;
+
+        render();
+      }
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+
+</html>
